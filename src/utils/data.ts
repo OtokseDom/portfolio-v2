@@ -16,7 +16,7 @@ export const PROFILE = {
 	role: "Full-Stack Developer",
 	tagline: "I build systems that save people 95% of their time.",
 	photo: `${import.meta.env.BASE_URL}transparent-profile.png`,
-	cv: `${import.meta.env.BASE_URL}cv.pdf`,
+	cv: `${import.meta.env.BASE_URL}ESCOTO, JOHN DOMINIC B. - Full Stack Developer - Resume.pdf`,
 };
 
 export const CONTACT = {
