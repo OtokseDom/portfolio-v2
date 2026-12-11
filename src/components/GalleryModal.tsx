@@ -5,6 +5,7 @@ import type { Project } from "../utils/data";
 
 interface GalleryModalProps {
 	project: Project;
+	initialIndex?: number;
 	onClose: () => void;
 }
 
@@ -17,8 +18,8 @@ interface GalleryModalProps {
  * Mobile-first sizing: compact paddings, smaller thumbs/arrows, and a
  * truncated header keep everything inside small viewports.
  */
-export function GalleryModal({ project, onClose }: GalleryModalProps) {
-	const [index, setIndex] = useState(0);
+export function GalleryModal({ project, initialIndex = 0, onClose }: GalleryModalProps) {
+	const [index, setIndex] = useState(initialIndex);
 	const total = project.screenshots.length;
 	const mono = project.monochrome ?? false;
 	const touchStartX = useRef<number | null>(null);

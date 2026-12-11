@@ -182,6 +182,25 @@ const pmShots = shots("project_management", ["Dashboard.png", "Kanban.png", "Tas
 const rmsShots = shots("document_management", rangeShots("Project1"));
 const tourismShots = shots("travel_guide", rangeShots("Project2"));
 const eventShots = shots("event_attendance", rangeShots("Project3"));
+const ecommerceShots = shots("ecommerce", [
+	"admin-billing-docs.png",
+	"admin-catalog.png",
+	"admin-inventory.png",
+	"admin-order-details.png",
+	"admin-orders.png",
+	"admin-reports.png",
+	"store1-Cart.png",
+	"store1-Catalog.png",
+	"store1-Checkout-details1.png",
+	"store1-Checkout-details2.png",
+	"store1-Hero.png",
+	"store2-Hero.png",
+]);
+
+export interface ProjectDemo {
+	label: string;
+	url: string;
+}
 
 export interface Project {
 	title: string;
@@ -196,11 +215,38 @@ export interface Project {
 	screenshots: string[];
 	/** always render images in grayscale */
 	monochrome?: boolean;
+	/** full-width highlighted card with its own carousel layout */
+	featured?: boolean;
+	/** live demo links rendered as prominent buttons */
+	demos?: ProjectDemo[];
 	/** null → repo is private/unavailable; card renders a disabled state */
 	link: string | null;
 }
 
 export const PROJECTS: Project[] = [
+	{
+		title: "White-Label E-Commerce Platform",
+		status: "FEATURED",
+		badgeClass: "bg-accent text-paper",
+		year: "2026",
+		role: "Full-Stack Architecture",
+		tags: ["Next.js", "React", "TypeScript", "Laravel", "REST APIs", "AI-Assisted"],
+		impact: [
+			"Architected a decoupled e-commerce system where **multiple customized Next.js storefronts** connect to a single shared Laravel backend.",
+			"Enabled **brand-specific storefront experiences** without duplicating business logic by designing a common API layer.",
+			"Accelerated development and delivery using **AI-assisted workflows**, successfully deploying to a **live production server**.",
+		],
+		image: ecommerceShots[10],
+		imageAlt: "White-label e-commerce storefront hero screenshot",
+		screenshots: ecommerceShots,
+		featured: true,
+		demos: [
+			{ label: "Admin Panel", url: "https://admin.otokse.com" },
+			{ label: "Storefront Demo 1", url: "https://customer.otokse.com" },
+			{ label: "Storefront Demo 2", url: "https://jp.otokse.com" },
+		],
+		link: null,
+	},
 	{
 		title: "Task Management App",
 		status: "SELF-INITIATED",
